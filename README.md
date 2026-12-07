@@ -201,7 +201,7 @@ src/
 메뉴, 메인 페이지, 항목 페이지는 모두 `src/data/curriculum.js` 의 데이터를 기준으로 그려집니다.
 
 - 정보보안기사 항목을 추가하거나 수정하려면 `isecTopics` 배열을 수정합니다.
-- 항목의 학습 문서는 프론트가 아니라 백엔드 `docs/isec/{번호}-{항목 id}/` 에 `.md` 파일로 추가합니다(예: `02-vulnerability`, 번호는 `isecTopics` 순서, `topicDocsDir`). 항목 순서를 바꾸면 백엔드 문서 폴더 이름도 바꿔야 합니다 (백엔드 README "학습 문서").
+- 항목의 학습 문서는 프론트가 아니라 백엔드 `docs/isec/{번호}-{항목 id}/` 에 `.md` 파일로 추가합니다(예: `03-vulnerability`, 번호는 `isecTopics` 순서, `topicDocsDir`). 항목 순서를 바꾸면 백엔드 문서 폴더 이름도 바꿔야 합니다 (백엔드 README "학습 문서").
 - 리눅스마스터 1급 항목은 `exams` 배열의 `linux` 항목 `topics` 에 추가합니다.
 - 웹 취약점 실습 카테고리는 `vulnCategories` 배열(세부 유형은 `groups`)을 수정합니다. 세부 항목에 실습을 붙이려면 항목을 `{ title, lab, summary }` 로 바꾸고 `src/vuln/registry.js` 에 `'취약점id/lab'` 화면을 등록합니다.
 - 실습을 추가하려면 `labs` 배열에 항목을 추가하고, `App.jsx` 의 `/lab` 하위에 라우트를 등록합니다.

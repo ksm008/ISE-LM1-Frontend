@@ -3,6 +3,11 @@
 
 export const isecTopics = [
   {
+    id: 'general',
+    title: '정보보안 일반',
+    summary: '보안 요소 기술, 접근 통제, 전자서명, 암호학 등 정보보안의 기본 이론을 다룹니다.',
+  },
+  {
     id: 'system-network',
     title: '시스템 및 네트워크 보안 특성 파악',
     summary: '운영체제와 네트워크의 구조를 이해하고 각 구성 요소의 보안 특성을 파악합니다.',
