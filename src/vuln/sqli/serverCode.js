@@ -48,7 +48,8 @@ ResultSet rs = stmt.executeQuery(sql);
 
 if (rs.next()) {                              // 첫 번째 행으로 로그인
     session.setAttribute("user", rs.getString("username"));
-}`,
+}
+// 대응: PreparedStatement 의 ? 에 ps.setString(1, id) 로 바인딩 ("보안 코딩 적용" 을 켜면 보임)`,
       safe: `String id = request.getParameter("username");
 String pw = request.getParameter("password");
 
@@ -105,7 +106,8 @@ while (rs.next()) {
     // 결과 4개 컬럼을 번호·제목·작성자·작성일 칸에 그대로 출력
     out.println("<tr><td>" + rs.getString(1) + "</td><td>" + rs.getString(2)
               + "</td><td>" + rs.getString(3) + "</td><td>" + rs.getString(4) + "</td></tr>");
-}`,
+}
+// 대응: PreparedStatement 의 ? 에 ps.setString(1, "%" + q + "%") 로 바인딩 ("보안 코딩 적용" 을 켜면 보임)`,
       safe: `String q = request.getParameter("q");
 
 // SQL 구조는 고정하고, 검색어는 값으로만 전달한다 (% 는 값 쪽에 붙임)
@@ -226,7 +228,8 @@ try {
     // DB 오류를 그대로 화면에 출력한다 (정보 노출)
     out.println("DB 오류: " + e.getMessage());
     e.printStackTrace(response.getWriter());   // 스택 트레이스 노출도 위험
-}`,
+}
+// 대응: PreparedStatement 의 ? 에 ps.setString(1, id) 등으로 바인딩 + 오류 숨김 ("보안 코딩 적용" 을 켜면 보임)`,
       safe: `long id;
 try {
     id = Long.parseLong(request.getParameter("id"));     // 입력 검증 (숫자만)
@@ -237,7 +240,9 @@ try {
 
 String sql = "SELECT id, title, writer, created FROM posts WHERE id = ?";
 try (PreparedStatement ps = conn.prepareStatement(sql)) {
-    ps.setLong(1, id);
+    ps.setLong(1, id);          // 숫자 컬럼은 setLong/setInt, 문자열은 ps.setString(1, 값)
+    // 검증 없이 받은 문자열 그대로 넘길 때도 ps.setString(1, request.getParameter("id")) 로
+    // 바인딩하면 SQL 구조는 바뀌지 않는다 (DB 가 값으로만 취급)
     ResultSet rs = ps.executeQuery();
 } catch (SQLException e) {
     log.error("게시글 조회 실패", e);                     // 자세한 내용은 서버 로그에만
