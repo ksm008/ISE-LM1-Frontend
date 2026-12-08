@@ -118,13 +118,18 @@ function Header() {
 
             <div className="site-nav__item">
               <NavLink to="/linux" className={({ isActive }) => `site-nav__link${isActive ? ' is-active' : ''}`}>
-                리눅스마스터<span className="site-nav__extra"> 1급</span>
+                {/* 글자를 span 하나로 묶는다: 링크가 inline-flex(gap)라 나뉘면 사이가 더 벌어진다 */}
+                <span>
+                  리눅스마스터<span className="site-nav__extra"> 1급</span>
+                </span>
               </NavLink>
             </div>
 
             <div className="site-nav__item">
               <NavLink to={weeklyPath} className={({ isActive }) => `site-nav__link${isActive ? ' is-active' : ''}`}>
-                <span className="site-nav__extra">주간&nbsp;</span>보안 동향
+                <span>
+                  <span className="site-nav__extra">주간 </span>보안 동향
+                </span>
               </NavLink>
             </div>
           </nav>
