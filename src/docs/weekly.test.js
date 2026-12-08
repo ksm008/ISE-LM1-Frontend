@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseWeeklySlug, sortWeekly, weeklyDateLabel } from './weekly.js';
+import { parseWeeklySlug, sortWeekly, weeklyLabel } from './weekly.js';
 
 describe('주간 보안 동향 문서 이름', () => {
   it('날짜와 순번을 읽는다', () => {
@@ -19,9 +19,8 @@ describe('주간 보안 동향 문서 이름', () => {
     ]);
   });
 
-  it('순번은 2부터 표시한다', () => {
-    expect(weeklyDateLabel('2026-12-08-1')).toBe('2026. 12. 8.');
-    expect(weeklyDateLabel('2026-12-08-2')).toBe('2026. 12. 8. (2)');
-    expect(weeklyDateLabel('notes')).toBe('notes');
+  it('발행일과 호수를 표시한다', () => {
+    expect(weeklyLabel('2026-12-07-15')).toEqual({ date: '2026. 12. 7.', issue: '15호' });
+    expect(weeklyLabel('notes')).toEqual({ date: 'notes', issue: '' });
   });
 });

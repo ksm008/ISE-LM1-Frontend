@@ -1,4 +1,4 @@
-// 주간 보안 동향: 백엔드 docs/weekly/security/YYYY-MM-DD-N.md
+// 주간 보안 동향: 백엔드 docs/weekly/security/YYYY-MM-DD-N.md (N = 문서 일련번호, 1호부터)
 // 서버 타이머(deploy/weekly-trends)가 구글 드라이브의 "YYYY-MM-DD-N-최신-보안기술-동향.md" 를 이 이름으로 받아 둔다.
 
 export const weeklyPath = '/weekly';
@@ -29,9 +29,9 @@ export function sortWeekly(docs) {
   });
 }
 
-/** 목록에 보일 날짜. 같은 날 두 번째 문서부터는 순번을 붙인다. 예) 2026. 12. 8. / 2026. 12. 8. (2) */
-export function weeklyDateLabel(slug) {
+/** 목록에 보일 발행일과 호수(N = 문서 일련번호). 예) { date: '2026. 12. 7.', issue: '15호' } */
+export function weeklyLabel(slug) {
   const p = parseWeeklySlug(slug);
-  if (!p) return slug;
-  return `${p.year}. ${p.month}. ${p.day}.${p.seq > 1 ? ` (${p.seq})` : ''}`;
+  if (!p) return { date: slug, issue: '' };
+  return { date: `${p.year}. ${p.month}. ${p.day}.`, issue: `${p.seq}호` };
 }

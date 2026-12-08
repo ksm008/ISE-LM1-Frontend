@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router';
 import DocsView from '../docs/DocsView.jsx';
-import { WEEKLY_DIR, WEEKLY_SECTION, sortWeekly, weeklyDateLabel, weeklyPath } from '../docs/weekly.js';
+import { WEEKLY_DIR, WEEKLY_SECTION, sortWeekly, weeklyLabel, weeklyPath } from '../docs/weekly.js';
 import './Pages.css';
 
 // 주간 보안 동향: 매주 월요일 새 문서가 올라온다. 주소는 /weekly[/{YYYY-MM-DD-N}] (문서를 빼면 가장 최근 문서)
@@ -28,7 +28,15 @@ function WeeklyTrendsPage() {
         sort={sortWeekly}
         navLabel="발행일"
         navClassName="docs-nav--long"
-        renderLabel={(d) => <span className="docs-nav__date">{weeklyDateLabel(d.slug)}</span>}
+        renderLabel={(d) => {
+          const { date, issue } = weeklyLabel(d.slug);
+          return (
+            <>
+              <span className="docs-nav__date">{date}</span>
+              <span className="docs-nav__issue">{issue}</span>
+            </>
+          );
+        }}
         emptyMessage="아직 올라온 동향 문서가 없습니다. 매주 월요일 오전에 새 문서가 올라옵니다."
       />
     </div>
