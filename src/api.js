@@ -34,6 +34,7 @@ async function csrfToken(forceRefresh = false) {
 const DEFAULT_MESSAGES = {
   401: '로그인이 필요합니다.',
   403: '권한이 없습니다.',
+  429: '요청이 너무 많습니다. 잠시 후 다시 시도하세요.',
   500: '서버 오류가 발생했습니다.',
 };
 
