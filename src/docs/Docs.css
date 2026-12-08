@@ -67,6 +67,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* 본문 아래 이전/다음 문서 (주간 보안 동향) */
+.docs-pager {
+  margin-top: 24px;
+}
+
 .docs-nav__issue {
   margin-left: auto;
   color: var(--text-muted);

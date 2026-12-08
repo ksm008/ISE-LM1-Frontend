@@ -21,8 +21,9 @@ const defaultLabel = (doc, i) => (
  * - sort(docs): 목록 순서 (기본은 서버 순서 = 파일 이름 순)
  * - renderLabel(doc, index): 목록 항목 내용
  * - navClassName: 목록에 붙일 클래스 (예: docs-nav--long 좁은 화면에서 높이 제한)
+ * - renderFooter(docs, index): 본문 아래에 붙일 내용 (예: 이전/다음 문서). docs 는 정렬된 목록
  */
-function DocsView({ section, dir, docSlug, docPath, sort, renderLabel = defaultLabel, navLabel = '문서', navClassName = '', emptyMessage }) {
+function DocsView({ section, dir, docSlug, docPath, sort, renderLabel = defaultLabel, navLabel = '문서', navClassName = '', renderFooter, emptyMessage }) {
   const list = useDocList(section, dir);
   const docs = sort ? sort(list.data ?? []) : (list.data ?? []);
   const index = docSlug ? docs.findIndex((d) => d.slug === docSlug) : 0;
@@ -66,6 +67,7 @@ function DocsView({ section, dir, docSlug, docPath, sort, renderLabel = defaultL
             </Suspense>
           )}
         </article>
+        {current && renderFooter?.(docs, index)}
       </div>
 
       <aside className="docs-toc-col">
