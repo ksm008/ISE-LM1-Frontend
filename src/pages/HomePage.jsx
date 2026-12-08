@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useAuth } from '../auth/authContext.js';
 import '../auth/Auth.css';
 import { isecTopics, labPath, labs, topicPath } from '../data/curriculum.js';
+import { weeklyPath } from '../docs/weekly.js';
 import './Pages.css';
 
 function HomePage() {
@@ -71,6 +72,10 @@ const OVERVIEW = [
   {
     title: '리눅스마스터 1급',
     desc: '시험 범위 학습 자료를 준비하고 있습니다.',
+  },
+  {
+    title: '주간 보안 동향',
+    desc: '매주 월요일 최신 보안 기술과 위협 동향을 정리해 올립니다.',
   },
 ];
 
@@ -146,6 +151,22 @@ function MemberContent() {
               <span className="index-row__body">
                 <span className="index-row__title">학습 자료 준비 중</span>
                 <span className="index-row__summary">주요 항목을 정리하고 있습니다.</span>
+              </span>
+            </Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className="section">
+        <div className="section__head">
+          <h2>주간 보안 동향</h2>
+        </div>
+        <ul className="index-list index-list--plain">
+          <li>
+            <Link to={weeklyPath} className="index-row">
+              <span className="index-row__body">
+                <span className="index-row__title">이번 주 보안 동향</span>
+                <span className="index-row__summary">매주 월요일 최신 보안 기술과 위협 동향을 정리해 올립니다.</span>
               </span>
             </Link>
           </li>

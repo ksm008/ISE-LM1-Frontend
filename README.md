@@ -99,7 +99,7 @@ VITE_API_BASE_URL=http://localhost:8080
 
 | 경로 | 페이지 |
 |---|---|
-| `/` | 메인 페이지 (로그인 전: 무엇을 담고 있는지 간단한 소개만 / 로그인 후: 학습 항목 5개 한 줄, 실습 4개 한 줄) |
+| `/` | 메인 페이지 (로그인 전: 무엇을 담고 있는지 간단한 소개만 / 로그인 후: 학습 항목 5개 한 줄, 실습 4개 한 줄, 리눅스마스터·주간 보안 동향) |
 | `/login`, `/signup` | 로그인, 회원가입 (누구나) |
 | `/signup/google` | 연동 계정이 없는 구글 계정으로 가입 (누구나) |
 | `/verify-email` | 이메일 인증번호 입력 (로그인, 인증 전) |
@@ -107,6 +107,8 @@ VITE_API_BASE_URL=http://localhost:8080
 | `/isec/:topicId` | 정보보안기사 항목별 페이지 (첫 번째 학습 문서) |
 | `/isec/:topicId/:docSlug` | 항목의 학습 문서 |
 | `/linux` | 리눅스마스터 1급 페이지 |
+| `/weekly` | 주간 보안 동향 (가장 최근 문서, 목록은 발행일 최신순) |
+| `/weekly/:docSlug` | 주간 보안 동향 문서 (`YYYY-MM-DD-N`, 백엔드 `docs/weekly/security/`) |
 | `/lab` | 실습 목록 |
 | `/lab/terminal` | 터미널 실습 |
 | `/lab/wireshark` | Wireshark 패킷 분석 실습 |
@@ -178,13 +180,14 @@ src/
 ├── api.js                    # REST 호출 (세션 쿠키, CSRF 헤더, 한국어 오류)
 ├── docs/                     # 학습 문서: useDocs.js(/api/docs 호출), MarkdownDoc.jsx(react-markdown + GFM 표 + KaTeX 수식, TopicPage 에서 lazy),
 │                             # headings.js(소제목 id), DocToc.jsx(오른쪽 목차 / 좁은 화면 목차 창), useActiveHeading.js(현재 위치),
-│                             # Docs.css(목록 | 본문 | 목차 배치)
+│                             # Docs.css(목록 | 본문 | 목차 배치), DocsView.jsx(목록·본문·목차 공용 화면), weekly.js(주간 동향 이름·정렬)
 ├── auth/                     # AuthProvider·useAuth(로그인 상태), RequireAuth(로그인 필요 라우트),
 │                             # policy.js(아이디·비밀번호 규칙), PasswordFields, GoogleIcon, Auth.css
 └── pages/
     ├── HomePage.jsx          # 메인 페이지 (GuestOverview / MemberContent, 로그인 확인 전에는 비워 둠)
     ├── TopicPage.jsx         # 정보보안기사 항목 페이지 (학습 문서 목록·본문)
     ├── LinuxMasterPage.jsx   # 리눅스마스터 1급 페이지
+    ├── WeeklyTrendsPage.jsx  # 주간 보안 동향 (발행일 목록·본문)
     ├── LabHubPage.jsx        # 실습 목록
     ├── TerminalLabPage.jsx   # 터미널 실습
     ├── WiresharkLabPage.jsx  # Wireshark 실습

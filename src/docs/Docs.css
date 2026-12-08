@@ -63,6 +63,10 @@
   font-weight: 600;
 }
 
+.docs-nav__date {
+  font-variant-numeric: tabular-nums;
+}
+
 .docs-nav__num {
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -232,6 +236,10 @@
   .docs-nav {
     position: static;
     max-height: none;
+  }
+  /* 계속 늘어나는 목록(주간 보안 동향): 본문이 너무 밀리지 않게 5줄 정도만 보이고 안에서 스크롤 */
+  .docs-nav.docs-nav--long {
+    max-height: 236px;
   }
   .docs-toc-col {
     display: none;

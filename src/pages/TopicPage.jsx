@@ -1,68 +1,19 @@
-import { Suspense, lazy, useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { isecTopics, topicDocsDir, topicPath } from '../data/curriculum.js';
-import { useDoc, useDocList } from '../docs/useDocs.js';
-// 문서 표시(react-markdown, KaTeX 수식)는 문서 페이지를 열 때만 불러온다
-const MarkdownDoc = lazy(() => import('../docs/MarkdownDoc.jsx'));
-import { DocToc, DocTocSheet } from '../docs/DocToc.jsx';
-import { useActiveHeading } from '../docs/useActiveHeading.js';
+import DocsView from '../docs/DocsView.jsx';
 import NotFoundPage from './NotFoundPage.jsx';
 import './Pages.css';
 
 // 항목의 학습 문서: 백엔드 docs/isec/{번호-topicId}/*.md (topicDocsDir). 주소는 /isec/{topicId}[/{문서}] (문서를 빼면 첫 문서)
-// 배치: 문서 목록 | 본문 | 목차. 양옆 폭이 같아서 본문이 페이지 가운데에 온다 (Docs.css)
 function TopicDocs({ topicId, docSlug }) {
-  const docsDir = topicDocsDir(topicId);
-  const list = useDocList('isec', docsDir);
-  const docs = list.data ?? [];
-  const index = docSlug ? docs.findIndex((d) => d.slug === docSlug) : 0;
-  const current = docs[index];
-  const doc = useDoc('isec', docsDir, current?.slug);
-
-  // 목차는 지금 보이는 문서의 것만 쓴다 (문서를 바꾼 직후 이전 문서의 목차가 남지 않게)
-  const [toc, setToc] = useState({ slug: null, headings: [] });
-  const loadedSlug = doc.data?.slug;
-  const onHeadings = useCallback((headings) => setToc({ slug: loadedSlug, headings }), [loadedSlug]);
-  const headings = toc.slug === current?.slug ? toc.headings : [];
-  const [activeHeading, goToHeading] = useActiveHeading(headings);
-
-  if (list.loading) return <p className="docs-status">문서를 불러오는 중입니다…</p>;
-  if (list.error) return <section className="placeholder-card placeholder-card--static">{list.error.message}</section>;
-  if (docs.length === 0) {
-    return <section className="placeholder-card placeholder-card--static">학습 콘텐츠를 준비하고 있습니다.</section>;
-  }
-
   return (
-    <div className="docs">
-      <nav className="docs-nav" aria-label="문서 목록">
-        <p className="docs-side__label">문서</p>
-        {docs.map((d, i) => (
-          <Link key={d.slug} to={docPath(topicId, d.slug)} aria-current={d === current ? 'page' : undefined}>
-            <span className="docs-nav__num">{String(i + 1).padStart(2, '0')}</span>
-            {d.title}
-          </Link>
-        ))}
-      </nav>
-
-      <div className="docs-main">
-        {/* 좁은 화면에서만 보이는 목차 버튼 (넓은 화면은 오른쪽 목차) */}
-        <DocTocSheet headings={headings} active={activeHeading} onSelect={goToHeading} />
-        <article className="docs-article">
-          {!current && <p className="docs-status">문서를 찾을 수 없습니다. 문서 목록에서 다시 고르세요.</p>}
-          {current && doc.loading && <p className="docs-status">문서를 불러오는 중입니다…</p>}
-          {current && doc.error && <p className="docs-status">{doc.error.message}</p>}
-          {doc.data && (
-            <Suspense fallback={<p className="docs-status">문서를 표시하는 중…</p>}>
-              <MarkdownDoc markdown={doc.data.markdown} onHeadings={onHeadings} />
-            </Suspense>
-          )}
-        </article>
-      </div>
-
-      <aside className="docs-toc-col">
-        <DocToc headings={headings} active={activeHeading} onSelect={goToHeading} />
-      </aside>
-    </div>
+    <DocsView
+      section="isec"
+      dir={topicDocsDir(topicId)}
+      docSlug={docSlug}
+      docPath={(slug) => docPath(topicId, slug)}
+      emptyMessage="학습 콘텐츠를 준비하고 있습니다."
+    />
   );
 }
 

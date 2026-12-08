@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../auth/authContext.js';
 import { isecTopics, labPath, labs, topicPath } from '../data/curriculum.js';
+import { weeklyPath } from '../docs/weekly.js';
 import './Header.css';
 
 function Header() {
@@ -117,7 +118,13 @@ function Header() {
 
             <div className="site-nav__item">
               <NavLink to="/linux" className={({ isActive }) => `site-nav__link${isActive ? ' is-active' : ''}`}>
-                리눅스마스터 1급
+                리눅스마스터<span className="site-nav__extra"> 1급</span>
+              </NavLink>
+            </div>
+
+            <div className="site-nav__item">
+              <NavLink to={weeklyPath} className={({ isActive }) => `site-nav__link${isActive ? ' is-active' : ''}`}>
+                <span className="site-nav__extra">주간&nbsp;</span>보안 동향
               </NavLink>
             </div>
           </nav>

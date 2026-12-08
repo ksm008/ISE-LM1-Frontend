@@ -10,6 +10,7 @@ import VulnLabPage from './pages/VulnLabPage.jsx';
 import VulnCategoryPage from './pages/VulnCategoryPage.jsx';
 import VulnPracticePage from './pages/VulnPracticePage.jsx';
 import RouterLabPage from './pages/RouterLabPage.jsx';
+import WeeklyTrendsPage from './pages/WeeklyTrendsPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import SignupPage from './pages/SignupPage.jsx';
@@ -58,6 +59,8 @@ function App() {
           <Route path="isec/:topicId" element={<TopicPage />} />
           <Route path="isec/:topicId/:docSlug" element={<TopicPage />} />
           <Route path="linux" element={<LinuxMasterPage />} />
+          <Route path="weekly" element={<WeeklyTrendsPage />} />
+          <Route path="weekly/:docSlug" element={<WeeklyTrendsPage />} />
           <Route path="lab">
             <Route index element={<LabHubPage />} />
             <Route path="terminal" element={<TerminalLabPage />} />
